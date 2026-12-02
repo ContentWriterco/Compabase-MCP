@@ -3011,7 +3011,7 @@ paths:
       tags: [Tools]
       summary: get_company_news
       operationId: get_company_news
-      description: "Get news the company published on its own website (and on Compabase): title, link, publication date and short description, newest first. Identify company by name, KRS, or NIP."
+      description: "Get news the company published on its own website (and on Compabase): title, link, publication date and short description, newest first. Identify company by name, KRS, or NIP (sole proprietors with a public profile by NIP)."
       requestBody:
         required: true
         content:

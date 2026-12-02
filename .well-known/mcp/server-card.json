@@ -1140,7 +1140,7 @@
     {
       "name": "get_company_news",
       "title": "Get Company News",
-      "description": "Get news the company published on its own website (and on Compabase): title, link, publication date and short description, newest first. Identify company by name, KRS, or NIP.",
+      "description": "Get news the company published on its own website (and on Compabase): title, link, publication date and short description, newest first. Identify company by name, KRS, or NIP (sole proprietors with a public profile by NIP).",
       "inputSchema": {
         "type": "object",
         "properties": {
