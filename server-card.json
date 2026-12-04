@@ -449,7 +449,7 @@
     {
       "name": "get_company_people",
       "title": "Get Company People & Management",
-      "description": "Get people associated with a company — management board, supervisory board, shareholders, proxies. Returns display names, role labels, and relationship types (management, supervisory, ownership, procuration). `connected_companies`: other companies where these people hold roles or shares (company connections from the profile). Identify by name, KRS, or NIP.",
+      "description": "Get people associated with a company — management board, supervisory board, shareholders, proxies. Returns display names, roles (e.g. \"Prezes zarządu\"), the date each role started (`role_since`) and relationship types (management, supervisory, ownership, procuration). `people_as_of` is the KRS state date this composition is confirmed for (date of the latest KRS extract with the same people). `connected_companies`: other companies where these people hold roles or shares (company connections from the profile). Identify by name, KRS, or NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -978,8 +978,8 @@
     },
     {
       "name": "get_company_group",
-      "title": "Get Corporate Group (GLEIF LEI register)",
-      "description": "Get the corporate group of a Polish company from the global LEI register (GLEIF), supplemented with foreign corporate shareholders from KRS matched to it: direct parent and ultimate parent (name, country, LEI), subsidiaries and other group companies — Polish ones with KRS number, foreign ones with country — and group size. Answers 'who owns this company', 'which concern does it belong to', 'other companies of the group in Poland and abroad'. Keyed by KRS. Identify company by name, KRS, or NIP.",
+      "title": "Get Corporate Group (GLEIF LEI register and KRS ownership)",
+      "description": "Get the corporate group of a Polish company from the global LEI register (GLEIF), supplemented with foreign corporate shareholders from KRS matched to it: direct parent and ultimate parent (name, country, LEI), subsidiaries and other group companies — Polish ones with KRS number, foreign ones with country — and group size. Answers 'who owns this company', 'which concern does it belong to', 'other companies of the group in Poland and abroad'. For a branch of a foreign company (oddział zagranicznego przedsiębiorcy) `branch_of` is the foreign company itself (same legal entity, matched by its register number) and the parents/group are that company's. `krs_group` comes from KRS ownership links and also covers groups without LEI: `parents` are the company's corporate shareholders or partners (also partners of spółki jawne and komandytowe), `siblings` are sister companies — other subsidiaries of the same shareholders, with `via` naming the common shareholder. Keyed by KRS. Identify company by name, KRS, or NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1314,6 +1314,64 @@
       },
       "annotations": {
         "title": "Get Pharmacies and Schools Run by Company",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_competition_decisions",
+      "title": "Get UOKiK Decisions",
+      "description": "Get decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party — decision number, date, area (merger control, collective consumer interests, unfair terms, product safety, fuel quality, cartels, abuse of dominance, contractual advantage, payment delays) and link to the decision. Parties are matched by name and seat. Identify company by name, KRS, or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number (preferred)."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get UOKiK Decisions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_housing_prices",
+      "title": "Get Developer Housing Prices",
+      "description": "Get residential developments of a property developer with asking prices from the mandatory daily price reports on dane.gov.pl — number of priced flats/houses, price per m² (min / median / max), unit price and floor area ranges, town and price-list date per development. Identify company by name, KRS, or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number (preferred)."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Developer Housing Prices",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
