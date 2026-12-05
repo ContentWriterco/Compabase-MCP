@@ -80,7 +80,7 @@ Live traffic is always `POST https://compabase.com/api/mcp` with `method: tools/
 Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com/docs/mcp/).
 
 <!-- tools:start -->
-65 tools on the full server (generated from the live `tools/list`).
+66 tools on the full server (generated from the live `tools/list`).
 
 ### Onboarding (no key)
 
@@ -125,6 +125,7 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 | `get_company_rail_punctuality` | Get train punctuality of a Polish passenger rail carrier from PKP PLK open rail data: number of runs, share on time (arrival at the final station under 6… |
 | `get_company_facilities` | Get pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company |
 | `get_company_competition_decisions` | Get decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party |
+| `get_company_media_mentions` | Get articles about the company in Polish news media |
 | `get_company_housing_prices` | Get residential developments of a property developer with asking prices from the mandatory daily price reports on dane.gov.pl |
 | `get_company_procurement_disputes` | Get National Appeal Chamber (Krajowa Izba Odwoławcza, KIO) rulings in public procurement disputes involving the company |
 | `get_company_waste_registry` | Get BDO waste and packaging register data |

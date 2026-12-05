@@ -1350,6 +1350,48 @@
       }
     },
     {
+      "name": "get_company_media_mentions",
+      "title": "Get Company Media Mentions",
+      "description": "Get articles about the company in Polish news media — more than 4,000 national, business, trade and local news sites monitored every 15 minutes (archive from January 2026). Only articles with the company named in the headline, each match checked by an AI model. One item = one story: headline (pl/en/de), site, first publication date, link, event type (contract, financial results, new product, investment, lawsuit or penalty, M&A, management change, layoffs, bankruptcy…) and the other sites carrying the same story. KRS companies only. Identify company by name, KRS, or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number (preferred)."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "pl",
+              "en",
+              "de"
+            ],
+            "description": "Language of headlines (default pl)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max stories, newest first (default 20, max 50)."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Media Mentions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "get_company_housing_prices",
       "title": "Get Developer Housing Prices",
       "description": "Get residential developments of a property developer with asking prices from the mandatory daily price reports on dane.gov.pl — number of priced flats/houses, price per m² (min / median / max), unit price and floor area ranges, town and price-list date per development. Identify company by name, KRS, or NIP.",

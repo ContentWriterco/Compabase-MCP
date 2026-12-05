@@ -117,6 +117,7 @@ tags:
       - `get_company_rail_punctuality` — train punctuality of a Polish passenger rail carrier from PKP PLK open rail data: number of runs, share on time (arrival at the final station under 6 minutes late), average delay, cancellations, comparison with all carriers in Poland and rank, day-by-day series, punctuality by category/line, worst trains and runs
       - `get_company_facilities` — pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company
       - `get_company_competition_decisions` — decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party
+      - `get_company_media_mentions` — articles about the company in Polish news media
       - `get_company_housing_prices` — residential developments of a property developer with asking prices from the mandatory daily price reports on dane.gov.pl
       - `get_company_procurement_disputes` — National Appeal Chamber (Krajowa Izba Odwoławcza, KIO) rulings in public procurement disputes involving the company
       - `get_company_waste_registry` — BDO waste and packaging register data
@@ -3118,6 +3119,24 @@ paths:
         content:
           application/json:
             schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number (preferred)."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_media_mentions:
+    post:
+      tags: [Tools]
+      summary: get_company_media_mentions
+      operationId: get_company_media_mentions
+      description: "Get articles about the company in Polish news media — more than 4,000 national, business, trade and local news sites monitored every 15 minutes (archive from January 2026). Only articles with the company named in the headline, each match checked by an AI model. One item = one story: headline (pl/en/de), site, first publication date, link, event type (contract, financial results, new product, investment, lawsuit or penalty, M&A, management change, layoffs, bankruptcy…) and the other sites carrying the same story. KRS companies only. Identify company by name, KRS, or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number (preferred)."},"nip":{"type":"string","description":"NIP tax number."},"lang":{"type":"string","enum":["pl","en","de"],"description":"Language of headlines (default pl)."},"limit":{"type":"integer","description":"Max stories, newest first (default 20, max 50)."}}}
       responses:
         '200':
           description: Tool result (JSON)
