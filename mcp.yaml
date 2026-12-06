@@ -115,7 +115,7 @@ tags:
       - `get_company_financial_documents` — the list of documents the company filed to the KRS Financial Documents Repository (RDF): document kind, period and format (XML or PDF), newest first
       - `get_company_market_environment` — the market environment of the company's industry (NAICS classification, else PKD 2007 class): a one-sentence summary (favourable / unfavourable / mixed / stable) and up to 4 strongest, non-overlapping indicators, each with a headline, a concrete observation with figures, effect on the company (positive/negative/neutral), source and the time series
       - `get_company_rail_punctuality` — train punctuality of a Polish passenger rail carrier from PKP PLK open rail data: number of runs, share on time (arrival at the final station under 6 minutes late), average delay, cancellations, comparison with all carriers in Poland and rank, day-by-day series, punctuality by category/line, worst trains and runs
-      - `get_company_facilities` — pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company
+      - `get_company_facilities` — the places of business of a company: plants, warehouses, shops and depots registered in BDO plus branches listed on its website (business_sites: name, address, town, voivodeship, headquarters flag), and pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company
       - `get_company_competition_decisions` — decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party
       - `get_company_media_mentions` — articles about the company in Polish news media
       - `get_company_housing_prices` — residential developments of a property developer with asking prices from the mandatory daily price reports on dane.gov.pl
@@ -3095,7 +3095,7 @@ paths:
       tags: [Tools]
       summary: get_company_facilities
       operationId: get_company_facilities
-      description: "Get pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company — name, type, town, address, operating status, opening date, number of students. Identify company by name, KRS, or NIP."
+      description: "Get the places of business of a company: plants, warehouses, shops and depots registered in BDO plus branches listed on its website (business_sites: name, address, town, voivodeship, headquarters flag), and pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company — name, type, town, address, operating status, opening date, number of students. Identify company by name, KRS, or NIP."
       requestBody:
         required: true
         content:

@@ -1285,8 +1285,8 @@
     },
     {
       "name": "get_company_facilities",
-      "title": "Get Pharmacies and Schools Run by Company",
-      "description": "Get pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company — name, type, town, address, operating status, opening date, number of students. Identify company by name, KRS, or NIP.",
+      "title": "Get Company Sites, Plants, Pharmacies and Schools",
+      "description": "Get the places of business of a company: plants, warehouses, shops and depots registered in BDO plus branches listed on its website (business_sites: name, address, town, voivodeship, headquarters flag), and pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company — name, type, town, address, operating status, opening date, number of students. Identify company by name, KRS, or NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {

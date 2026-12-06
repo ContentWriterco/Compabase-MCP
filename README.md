@@ -123,7 +123,7 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 | `get_company_financial_documents` | Get the list of documents the company filed to the KRS Financial Documents Repository (RDF): document kind, period and format (XML or PDF), newest first |
 | `get_company_market_environment` | Get the market environment of the company's industry (NAICS classification, else PKD 2007 class): a one-sentence summary (favourable / unfavourable / mixed /… |
 | `get_company_rail_punctuality` | Get train punctuality of a Polish passenger rail carrier from PKP PLK open rail data: number of runs, share on time (arrival at the final station under 6… |
-| `get_company_facilities` | Get pharmacies (Polish Pharmacy Register) and schools, kindergartens and other educational institutions (RSPO) run by the company |
+| `get_company_facilities` | Get the places of business of a company: plants, warehouses, shops and depots registered in BDO plus branches listed on its website (business_sites: name… |
 | `get_company_competition_decisions` | Get decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party |
 | `get_company_media_mentions` | Get articles about the company in Polish news media |
 | `get_company_housing_prices` | Get residential developments of a property developer with asking prices from the mandatory daily price reports on dane.gov.pl |
