@@ -1109,6 +1109,296 @@
       }
     },
     {
+      "name": "get_company_agricultural_payments",
+      "title": "Get EU Agricultural Payments (CAP)",
+      "description": "Get EU Common Agricultural Policy (CAP) payments received by a company, cooperative or producer group from the official beneficiary list of the Polish Ministry of Agriculture / ARiMR: total per financial year (PLN/EUR/USD), year-on-year change and the largest measures (direct payments, eco-schemes, rural development). Natural persons are not included. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get EU Agricultural Payments (CAP)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_purchase_inquiries",
+      "title": "Get Company Requests for Quotation (EU funds)",
+      "description": "Get requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years — what it is buying, when, offer deadline, status (accepting offers / awarded / closed), order type, CPV codes, place and EU project number, with a link to each notice. Useful as a buying signal. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Requests for Quotation (EU funds)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_patents",
+      "title": "Get Company Patents and Utility Models (UPRP)",
+      "description": "Get Polish patents (inventions) and utility models held or applied for by the company at the Patent Office of the Republic of Poland (UPRP): title in Polish and English, type, status (granted and in force / pending application / inactive), filing date, grant number and date, main IPC class, link to the UPRP record. Counts of granted and pending rights. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Patents and Utility Models (UPRP)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_product_recalls",
+      "title": "Get Company Product Recalls (GIF, GIS)",
+      "description": "Get product recalls and safety actions involving the company: decisions of the Polish Chief Pharmaceutical Inspector (GIF) on medicinal products where the company is the marketing authorisation holder (withdrawal, suspension, ban, readmission) and public warnings of the Chief Sanitary Inspectorate (GIS) on food, cosmetics and food-contact materials where the company is the producer or distributor. Date, product, strength/form or batch, action and link. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Product Recalls (GIF, GIS)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_healthcare",
+      "title": "Get Company Healthcare Activity (RPWDL)",
+      "description": "Get the company's entry in the Polish register of healthcare providers (RPWDL): for medical entities the facilities it runs (hospital / inpatient / outpatient, address, contact, opening date, medical units and specialties, number of beds), results of inspections and quality accreditations; for individual medical practices (sole proprietors) the profession, field of medicine and places where services are provided. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Healthcare Activity (RPWDL)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_telecom_register",
+      "title": "Get Telecom Register Entry (UKE)",
+      "description": "Get the company's entry in the Polish register of telecommunications undertakings kept by the Office of Electronic Communications (UKE): register number, entry and removal date, telecommunications services provided (fixed and mobile internet access, interpersonal communications, retail/wholesale), network types (fibre, cable, DSL, wireless, mobile) and area of operation. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Telecom Register Entry (UKE)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_employment_agency",
+      "title": "Get Employment Agency Register Entry (KRAZ)",
+      "description": "Get the company's entry in the Polish register of employment agencies (KRAZ): register number, entry date, status (active / suspended), certificate types (job placement and advisory, temporary work), services provided in the last reported year (job placement, placement abroad, personnel consulting, career guidance, temporary work) and places of business. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Employment Agency Register Entry (KRAZ)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_penalties",
+      "title": "Company fines (KNF, UODO)",
+      "description": "Administrative fines imposed on the company by the Polish Financial Supervision Authority (KNF) and the President of the Personal Data Protection Office (UODO): date, authority, short case description and full description, amount in PLN, decision status (KNF: not final / final / reduced / annulled) and source link. UOKiK decisions are in get_company_competition_decisions. Keyed by NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Company fines (KNF, UODO)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_building_permits",
+      "title": "Company building permits (GUNB)",
+      "description": "Building permits in which the company is the investor, from the Polish central register of building permit applications and decisions (RWDZ, GUNB), since 2016: decision date, project description (Polish), type of works (new construction, extension, demolition…), location, building volume, issuing authority and decision number, plus totals (all time and last 12 months). A new permit signals upcoming investment (equipment, energy, hiring). Keyed by NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Company building permits (GUNB)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_grant_applications",
+      "title": "Company grant applications (EU funds, KPO)",
+      "description": "Applications for EU-funds and KPO (Recovery Plan) grants filed by the company, taken from the published results lists of calls (FENG, FENX, FERS, KPO and others): application number, measure, project title, evaluation status (selected for funding, advanced to stage II, evaluated positively, not selected for lack of funds, evaluated negatively, withdrawn), date of the list, total/eligible cost, requested and recommended grant, and whether the grant agreement has already been signed. A project selected for funding without a signed agreement means months of waiting for money (bridging loan, advisory). Keyed by NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Company grant applications (EU funds, KPO)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "get_company_public_benefit",
       "title": "Get Public Benefit Status (OPP, 1.5% of tax)",
       "description": "Get public benefit organisation (OPP) status of a foundation or association — whether it is on the NIW list eligible for 1.5% of personal income tax, and the amounts it received from taxpayers' 1%/1.5% allocations each year since 2019 with approximate donor counts and national / regional rank. Identify by name or KRS.",
@@ -1323,7 +1613,7 @@
     {
       "name": "get_company_competition_decisions",
       "title": "Get UOKiK Decisions",
-      "description": "Get decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party — decision number, date, area (merger control, collective consumer interests, unfair terms, product safety, fuel quality, cartels, abuse of dominance, contractual advantage, payment delays) and link to the decision. Parties are matched by name and seat. Identify company by name, KRS, or NIP.",
+      "description": "Get decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party — decision number, date, area (merger control, collective consumer interests, unfair terms, product safety, fuel quality, cartels, abuse of dominance, contractual advantage, payment delays), outcome, fine amount and link to the decision. Filter by area and minimum amount, sort by amount. Appeals against provincial Trade Inspection fines are skipped unless requested. Parties are matched by name and seat. Identify company by name, KRS, or NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1338,6 +1628,30 @@
           "nip": {
             "type": "string",
             "description": "NIP tax number (preferred)."
+          },
+          "category": {
+            "type": "string",
+            "description": "Only decisions in these areas, comma-separated: mergers, consumer_interests, unfair_terms, product_safety, fuel_quality, conformity, cartels, dominance, contractual_advantage, payment_delays, trade_inspection, other."
+          },
+          "min_amount": {
+            "type": "number",
+            "description": "Only decisions with an amount (fine or costs) of at least this many PLN."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "date",
+              "amount"
+            ],
+            "description": "Order: newest first (default) or highest amount first."
+          },
+          "include_trade_inspection": {
+            "type": "boolean",
+            "description": "Include appeals against fines of the provincial Trade Inspection (WIIH), skipped by default (default false)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max decisions (default 50, max 300)."
           }
         }
       },
@@ -1352,7 +1666,7 @@
     {
       "name": "get_company_media_mentions",
       "title": "Get Company Media Mentions",
-      "description": "Get articles about the company in Polish news media — more than 4,000 national, business, trade and local news sites monitored every 15 minutes (archive from January 2026). Only articles with the company named in the headline, each match checked by an AI model. One item = one story: headline (pl/en/de), site, first publication date, link, event type (contract, financial results, new product, investment, lawsuit or penalty, M&A, management change, layoffs, bankruptcy…) and the other sites carrying the same story. KRS companies only. Identify company by name, KRS, or NIP.",
+      "description": "Get articles about the company in Polish news media — more than 4,000 national, business, trade and local news sites monitored every 15 minutes (archive from January 2026). Only articles with the company named in the headline, each match checked by an AI model. One item = one story: headline (pl/en/de), site, first publication date, link, event type (contract, financial results, new product, investment, lawsuit or penalty, M&A, management change, layoffs, bankruptcy…), article lead and the other sites carrying the same story. Filter by event_type and since/until dates. KRS companies only. Identify company by name, KRS, or NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1380,6 +1694,22 @@
           "limit": {
             "type": "integer",
             "description": "Max stories, newest first (default 20, max 50)."
+          },
+          "event_type": {
+            "type": "string",
+            "description": "Only stories of these event types, comma-separated: contract, financial_results, new_product_or_service, investment, penalty_or_legal_dispute, stock_market, merger_or_acquisition, management_change, accident_or_outage, layoffs_or_restructuring, award_or_ranking, bankruptcy."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only stories first published on or after this date (YYYY-MM-DD)."
+          },
+          "until": {
+            "type": "string",
+            "description": "Only stories first published on or before this date (YYYY-MM-DD)."
+          },
+          "include_lead": {
+            "type": "boolean",
+            "description": "Include the article lead (first paragraph; default true)."
           }
         }
       },

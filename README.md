@@ -80,7 +80,7 @@ Live traffic is always `POST https://compabase.com/api/mcp` with `method: tools/
 Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com/docs/mcp/).
 
 <!-- tools:start -->
-66 tools on the full server (generated from the live `tools/list`).
+76 tools on the full server (generated from the live `tools/list`).
 
 ### Onboarding (no key)
 
@@ -118,6 +118,16 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 | `get_company_nfz_queues` | Get NFZ (National Health Fund) waiting lists of a healthcare provider |
 | `get_company_trademarks` | Get Polish Patent Office (UPRP) trademarks owned or applied for by the company |
 | `get_company_corporate_tax` | Get corporate income tax (CIT) return data published by the Polish Ministry of Finance for the largest taxpayers (revenue above EUR 50 million), tax capital… |
+| `get_company_agricultural_payments` | Get EU Common Agricultural Policy (CAP) payments received by a company, cooperative or producer group from the official beneficiary list of the Polish… |
+| `get_company_purchase_inquiries` | Get requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years |
+| `get_company_patents` | Get Polish patents (inventions) and utility models held or applied for by the company at the Patent Office of the Republic of Poland (UPRP): title in Polish… |
+| `get_company_product_recalls` | Get product recalls and safety actions involving the company: decisions of the Polish Chief Pharmaceutical Inspector (GIF) on medicinal products where the… |
+| `get_company_healthcare` | Get the company's entry in the Polish register of healthcare providers (RPWDL): for medical entities the facilities it runs (hospital / inpatient /… |
+| `get_company_telecom_register` | Get the company's entry in the Polish register of telecommunications undertakings kept by the Office of Electronic Communications (UKE): register number… |
+| `get_company_employment_agency` | Get the company's entry in the Polish register of employment agencies (KRAZ): register number, entry date, status (active / suspended), certificate types… |
+| `get_company_penalties` | Administrative fines imposed on the company by the Polish Financial Supervision Authority (KNF) and the President of the Personal Data Protection Office… |
+| `get_company_building_permits` | Building permits in which the company is the investor, from the Polish central register of building permit applications and decisions (RWDZ, GUNB), since… |
+| `get_company_grant_applications` | Applications for EU-funds and KPO (Recovery Plan) grants filed by the company, taken from the published results lists of calls (FENG, FENX, FERS, KPO and… |
 | `get_company_public_benefit` | Get public benefit organisation (OPP) status of a foundation or association |
 | `get_company_news` | Get news the company published on its own website (and on Compabase): title, link, publication date and short description, newest first |
 | `get_company_financial_documents` | Get the list of documents the company filed to the KRS Financial Documents Repository (RDF): document kind, period and format (XML or PDF), newest first |
