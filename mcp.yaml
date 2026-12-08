@@ -110,6 +110,8 @@ tags:
       - `get_company_nfz_queues` — NFZ (National Health Fund) waiting lists of a healthcare provider
       - `get_company_trademarks` — Polish Patent Office (UPRP) trademarks owned or applied for by the company
       - `get_company_corporate_tax` — corporate income tax (CIT) return data published by the Polish Ministry of Finance for the largest taxpayers (revenue above EUR 50 million), tax capital groups and real estate companies
+      - `get_company_agricultural_payments` — EU Common Agricultural Policy (CAP) payments received by a company, cooperative or producer group from the official beneficiary list of the Polish Ministry of Agriculture / ARiMR: total per financial year (PLN/EUR/USD), year-on-year change and the largest measures (direct payments, eco-schemes, rural development)
+      - `get_company_purchase_inquiries` — requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years
       - `get_company_public_benefit` — public benefit organisation (OPP) status of a foundation or association
       - `get_company_news` — news the company published on its own website (and on Compabase): title, link, publication date and short description, newest first
       - `get_company_financial_documents` — the list of documents the company filed to the KRS Financial Documents Repository (RDF): document kind, period and format (XML or PDF), newest first
@@ -2993,6 +2995,42 @@ paths:
         content:
           application/json:
             schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number (preferred)."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_agricultural_payments:
+    post:
+      tags: [Tools]
+      summary: get_company_agricultural_payments
+      operationId: get_company_agricultural_payments
+      description: "Get EU Common Agricultural Policy (CAP) payments received by a company, cooperative or producer group from the official beneficiary list of the Polish Ministry of Agriculture / ARiMR: total per financial year (PLN/EUR/USD), year-on-year change and the largest measures (direct payments, eco-schemes, rural development). Natural persons are not included. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_purchase_inquiries:
+    post:
+      tags: [Tools]
+      summary: get_company_purchase_inquiries
+      operationId: get_company_purchase_inquiries
+      description: "Get requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years — what it is buying, when, offer deadline, status (accepting offers / awarded / closed), order type, CPV codes, place and EU project number, with a link to each notice. Useful as a buying signal. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
       responses:
         '200':
           description: Tool result (JSON)
