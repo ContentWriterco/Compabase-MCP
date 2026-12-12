@@ -1138,6 +1138,35 @@
       }
     },
     {
+      "name": "get_company_patents",
+      "title": "Get Company Patents and Utility Models (UPRP)",
+      "description": "Get Polish patents (inventions) and utility models held or applied for by the company at the Patent Office of the Republic of Poland (UPRP): title in Polish and English, type, status (granted and in force / pending application / inactive), filing date, grant number and date, main IPC class with its technical field name (PL/EN/DE), end of the maximum protection term, co-owner companies, link to the UPRP record. Counts of granted and pending rights and the company's main technical fields. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Patents and Utility Models (UPRP)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "get_company_purchase_inquiries",
       "title": "Get Company Requests for Quotation (EU funds)",
       "description": "Get requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years — what it is buying, when, offer deadline, status (accepting offers / awarded / closed), order type, CPV codes, place and EU project number, with a link to each notice. Useful as a buying signal. Identify by name, KRS or NIP.",
