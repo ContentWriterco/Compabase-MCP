@@ -240,6 +240,30 @@
             "type": "number",
             "description": "Maximum EBITDA."
           },
+          "financial_debt_min": {
+            "type": "number",
+            "description": "Minimum financial debt (loans, borrowings, bonds, finance leases and other financial liabilities, latest statement). Same currency as revenue filters."
+          },
+          "financial_debt_max": {
+            "type": "number",
+            "description": "Maximum financial debt."
+          },
+          "net_debt_min": {
+            "type": "number",
+            "description": "Minimum net debt = financial debt minus cash. Negative = net cash (e.g. net_debt_max: 0 finds companies with more cash than debt)."
+          },
+          "net_debt_max": {
+            "type": "number",
+            "description": "Maximum net debt. Negative allowed."
+          },
+          "net_debt_to_ebitda_min": {
+            "type": "number",
+            "description": "Minimum net debt / EBITDA (leverage multiple, only companies with EBITDA > 0). Negative = net cash."
+          },
+          "net_debt_to_ebitda_max": {
+            "type": "number",
+            "description": "Maximum net debt / EBITDA, e.g. 3 for leverage up to 3x."
+          },
           "ownership_structure": {
             "type": "string",
             "enum": [
@@ -312,7 +336,10 @@
               "capital_total",
               "estimated_value",
               "registration_date",
-              "revenue_growth_pct"
+              "revenue_growth_pct",
+              "financial_debt",
+              "net_debt",
+              "net_debt_to_ebitda"
             ],
             "description": "Sort field (default: revenue_total). registration_date + sort_dir=desc lists the newest registrations first. revenue_growth_pct + sort_dir=desc lists the fastest-growing companies (y/y revenue growth from KRS financial statements; combine with revenue_min to skip small companies)."
           },
@@ -561,6 +588,30 @@
           "ebitda_max": {
             "type": "number",
             "description": "Maximum EBITDA in PLN."
+          },
+          "financial_debt_min": {
+            "type": "number",
+            "description": "Minimum financial debt (loans, borrowings, bonds, finance leases and other financial liabilities, latest statement). In PLN."
+          },
+          "financial_debt_max": {
+            "type": "number",
+            "description": "Maximum financial debt."
+          },
+          "net_debt_min": {
+            "type": "number",
+            "description": "Minimum net debt = financial debt minus cash. Negative = net cash (e.g. net_debt_max: 0 finds companies with more cash than debt)."
+          },
+          "net_debt_max": {
+            "type": "number",
+            "description": "Maximum net debt. Negative allowed."
+          },
+          "net_debt_to_ebitda_min": {
+            "type": "number",
+            "description": "Minimum net debt / EBITDA (leverage multiple, only companies with EBITDA > 0). Negative = net cash."
+          },
+          "net_debt_to_ebitda_max": {
+            "type": "number",
+            "description": "Maximum net debt / EBITDA, e.g. 3 for leverage up to 3x."
           },
           "ownership_structure": {
             "type": "string",
