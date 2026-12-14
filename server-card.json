@@ -1978,7 +1978,7 @@
     {
       "name": "get_usage",
       "title": "Get Account Usage & Quota",
-      "description": "Get current billing period usage and remaining quota — mcp_queries, api_requests, export_companies, ask_ai_credits, watchlist_companies. Includes limits and reset date.",
+      "description": "Get current billing period usage and remaining quota — api_requests (shared by the REST API and MCP data tools), export_companies, ask_ai_credits, watchlist_companies. Includes limits and reset date.",
       "inputSchema": {
         "type": "object",
         "properties": {}

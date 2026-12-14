@@ -51,10 +51,12 @@ info:
 
     ### Quota accounting
     **Data tools** (company search, financials, enrichments, SQL): each successful `tools/call`
-    consumes one unit of the `mcp_queries` meter for your plan.
-    **Account tools** (usage, plan, watchlist, keys, webhooks, BYOK, notifications) skip
-    `mcp_queries`. `export_companies` is listed under Account but consumes the
-    `export_companies` meter, not `mcp_queries`.
+    consumes one request from the `api_requests` meter of your plan, the same monthly pool
+    as the REST API (one limit for API and MCP). Plans also cap requests per minute and per day,
+    and the number of rows `execute_sql` returns per day.
+    **Account tools** (usage, plan, watchlist, keys, webhooks, BYOK, notifications) do not use
+    the request limit. `export_companies` is listed under Account but consumes the
+    `export_companies` meter instead.
     `initialize`, `tools/list`, and `ping` also skip the meter. Limits reset with your billing
     period; see the <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>.
     When the limit is reached, data tool calls return a JSON-RPC error with used/limit counts.
@@ -141,7 +143,7 @@ tags:
   - name: Account
     description: |
       Account management: usage, plan, watchlist, API/MCP keys, webhooks, BYOK, notifications.
-      These skip the `mcp_queries` meter. `export_companies` consumes the export quota instead.
+      These do not use the request limit. `export_companies` consumes the export quota instead.
       All calls go through the same `POST https://compabase.com/api/mcp` endpoint with
       `method: tools/call`.
 
@@ -609,8 +611,8 @@ paths:
         Any MCP client with Streamable HTTP can connect. Typical flow:
         `initialize` → `notifications/initialized` → `tools/list` → `tools/call`.
         Frameworks such as LangChain / LangGraph MCP adapters and LlamaIndex use the same URL
-        and auth headers. Each successful **data** `tools/call` consumes one MCP query from your
-        plan; account tools skip that meter. Live traffic always hits
+        and auth headers. Each successful **data** `tools/call` consumes one request from the
+        plan's shared API + MCP limit; account tools skip that meter. Live traffic always hits
         `POST https://compabase.com/api/mcp` (samples on the right).
       security: []
       x-codeSamples:
@@ -2028,12 +2030,12 @@ paths:
       operationId: get_usage
       description: |
         Get current billing period usage and remaining quota for all metered dimensions:
-        `mcp_queries`, `api_requests`, `export_companies`, `ask_ai_credits`, `watchlist_companies`.
+        `api_requests` (shared by the REST API and MCP data tools), `export_companies`, `ask_ai_credits`, `watchlist_companies`.
         Includes plan limits and the UTC date when the period resets.
 
         **Does not consume quota.**
 
-        **Example prompts:** "How many MCP queries do I have left?" · "Show my current usage."
+        **Example prompts:** "How many requests do I have left?" · "Show my current usage."
       x-codeSamples:
         - lang: json
           label: JSON-RPC tools/call
@@ -2498,7 +2500,7 @@ paths:
         exceeds client limits.
 
         **Consumes `export_companies` quota only after the file is built.** A failed export does
-        not consume rows. The `mcp_queries` meter is left alone.
+        not consume rows. The `api_requests` meter is left alone.
 
         **Example prompts:** "Export contacts for IT companies in powiat wołomiński as JSON."
         · "Bulk export active companies in PKD 62.01.Z for CRM import (contacts_only)."
@@ -2831,7 +2833,7 @@ paths:
         identifiers (max 500 per call). Resolves identifiers, skips already-followed, respects
         plan watchlist limits.
 
-        **Does not consume `mcp_queries` quota.**
+        **Does not use the API + MCP request limit.**
 
         **Example prompts:** "Add these companies to my watchlist: 0000028860, 5213002255, 0000635012."
         · "Bulk import KRS numbers to watchlist."
@@ -2876,7 +2878,7 @@ paths:
         When `email_notifications` is true, Compabase emails you when a watched
         company's data changes (registry updates, new financials, deregistration).
 
-        **Does not consume `mcp_queries` quota.**
+        **Does not use the API + MCP request limit.**
 
         **Example prompts:** “Turn on watchlist email alerts.” · “What are my notification settings?”
 
