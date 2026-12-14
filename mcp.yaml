@@ -778,7 +778,7 @@ paths:
                     api_limit_monthly: 100
                     ask_ai_credits_monthly: 3
                     watchlist_limit: 10
-                    mcp_queries_monthly: 10
+                    mcp_queries_monthly: 100
                     allow_byok: false
                     is_contact_sales: false
                   - id: pro
@@ -788,7 +788,7 @@ paths:
                     api_limit_monthly: 5000
                     ask_ai_credits_monthly: 20
                     watchlist_limit: 50
-                    mcp_queries_monthly: 50
+                    mcp_queries_monthly: 5000
                     allow_byok: true
                     is_contact_sales: false
                   - id: scale
@@ -798,7 +798,7 @@ paths:
                     api_limit_monthly: 100000
                     ask_ai_credits_monthly: 300
                     watchlist_limit: 1000
-                    mcp_queries_monthly: 1000
+                    mcp_queries_monthly: 100000
                     allow_byok: true
                     is_contact_sales: false
                   - id: enterprise
@@ -811,7 +811,7 @@ paths:
                     mcp_queries_monthly: null
                     allow_byok: true
                     is_contact_sales: true
-                message: "Free includes MCP with a small monthly query limit after sign-up. After the user confirms email, call upgrade_plan with plan_id 'pro' or 'scale' to get a Stripe checkout URL."
+                message: "Free includes 100 requests a month after sign-up, shared between the API and MCP. After the user confirms email, call upgrade_plan with plan_id 'pro' or 'scale' to get a Stripe checkout URL."
 
   /tools/search_companies:
     post:
@@ -2060,20 +2060,20 @@ paths:
                 period: "2026-08"
                 resets_at: "2026-09-15T00:00:00.000Z"
                 usage:
-                  mcp_queries: 12
-                  api_requests: 340
+                  mcp_queries: 352
+                  api_requests: 352
                   export_companies: 5
                   ask_ai_credits: 2
                   watchlist_companies: 8
                 limits:
-                  mcp_queries: 50
+                  mcp_queries: 5000
                   api_requests: 5000
                   export_companies: 1000
                   ask_ai_credits: 20
                   watchlist_companies: 50
                 remaining:
-                  mcp_queries: 38
-                  api_requests: 4660
+                  mcp_queries: 4648
+                  api_requests: 4648
                   export_companies: 995
                   ask_ai_credits: 18
                   watchlist_companies: 42
@@ -2610,7 +2610,7 @@ paths:
                   - id: pro
                     display_name: Pro
                     price_pln_monthly: 99
-                    mcp_queries_monthly: 50
+                    mcp_queries_monthly: 5000
                     api_limit_monthly: 5000
 
   /tools/set_webhook_url:
