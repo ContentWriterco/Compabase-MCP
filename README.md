@@ -147,7 +147,7 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 | `get_company_beneficiaries` | Get CRBR beneficial owners for a KRS company |
 | `get_company_articles` | Get full text of the company's articles of association or statute (umowa spółki / statut) from RAR (Repozytorium Akt Rejestrowych) |
 
-### Account (skip `mcp_queries`)
+### Account (do not use the request limit)
 
 | Tool | Purpose |
 |------|---------|
@@ -176,18 +176,20 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 
 ## Quota
 
-**Data tools** (search, financials, enrichments, SQL): each successful `tools/call` consumes one `mcp_queries` unit.
+**Data tools** (search, financials, enrichments, SQL): each successful `tools/call` uses one request from the plan's monthly `api_requests` limit – one pool shared with the [Compabase REST API](https://github.com/ContentWriterco/Compabase-API).
 
-**Account tools** skip `mcp_queries`. `export_companies` consumes `export_companies` instead.
+**Account tools** do not use the request limit. `export_companies` consumes `export_companies` instead.
+
+Plans also cap requests per minute and per day, and the number of rows `execute_sql` returns per day.
 
 `initialize`, `tools/list`, and `ping` do not consume quota. Limits reset with the billing period.
 
-| Plan | MCP queries / month | API requests | Exports |
-|------|---------------------|--------------|---------|
-| Free | 10 | 100 | 50 |
-| Pro | 50 | 5 000 | 1 000 |
-| Scale | 1 000 | 100 000 | 20 000 |
-| Enterprise | Custom | Custom | Custom |
+| Plan | API + MCP requests / month | Exports |
+|------|----------------------------|---------|
+| Free | 100 | 50 |
+| Pro | 5 000 | 1 000 |
+| Scale | 100 000 | 20 000 |
+| Enterprise | Custom | Custom |
 
 See [compabase.com/pricing](https://compabase.com/pricing).
 
