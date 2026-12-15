@@ -113,8 +113,14 @@ tags:
       - `get_company_trademarks` — Polish Patent Office (UPRP) trademarks owned or applied for by the company
       - `get_company_corporate_tax` — corporate income tax (CIT) return data published by the Polish Ministry of Finance for the largest taxpayers (revenue above EUR 50 million), tax capital groups and real estate companies
       - `get_company_agricultural_payments` — EU Common Agricultural Policy (CAP) payments received by a company, cooperative or producer group from the official beneficiary list of the Polish Ministry of Agriculture / ARiMR: total per financial year (PLN/EUR/USD), year-on-year change and the largest measures (direct payments, eco-schemes, rural development)
-      - `get_company_patents` — Polish patents (inventions) and utility models held or applied for by the company at the Patent Office of the Republic of Poland (UPRP): title in Polish and English, type, status (granted and in force / pending application / inactive), filing date, grant number and date, main IPC class with its technical field name (PL/EN/DE), end of the maximum protection term, co-owner companies, link to the UPRP record
       - `get_company_purchase_inquiries` — requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years
+      - `get_company_patents` — Polish patents (inventions) and utility models held or applied for by the company at the Patent Office of the Republic of Poland (UPRP): title in Polish and English, type, status (granted and in force / pending application / inactive), filing date, grant number and date, main IPC class with its technical field name (PL/EN/DE), end of the maximum protection term, co-owner companies, link to the UPRP record
+      - `get_company_product_recalls` — product recalls and safety actions involving the company: decisions of the Polish Chief Pharmaceutical Inspector (GIF) on medicinal products where the company is the marketing authorisation holder (withdrawal, suspension, ban, readmission) and public warnings of the Chief Sanitary Inspectorate (GIS) on food, cosmetics and food-contact materials where the company is the producer or distributor
+      - `get_company_healthcare` — the company's entry in the Polish register of healthcare providers (RPWDL): for medical entities the facilities it runs (hospital / inpatient / outpatient, address, contact, opening date, medical units and specialties, number of beds), results of inspections and quality accreditations; for individual medical practices (sole proprietors) the profession, field of medicine and places where services are provided
+      - `get_company_telecom_register` — the company's entry in the Polish register of telecommunications undertakings kept by the Office of Electronic Communications (UKE): register number, entry and removal date, telecommunications services provided (fixed and mobile internet access, interpersonal communications, retail/wholesale), network types (fibre, cable, DSL, wireless, mobile) and area of operation
+      - `get_company_penalties` — Administrative fines imposed on the company by the Polish Financial Supervision Authority (KNF) and the President of the Personal Data Protection Office (UODO): date, authority, short case description and full description, amount in PLN (date may be missing for some KNF fines
+      - `get_company_building_permits` — Building permits in which the company is the investor, from the Polish central register of building permit applications and decisions (RWDZ, GUNB), since 2016: decision date, project description (Polish), type of works (new construction, extension, demolition…), location with street address and cadastral parcels, building volume, issuing authority and decision number, plus totals (all time and last 12 months)
+      - `get_company_grant_applications` — Applications for EU-funds and KPO (Recovery Plan) grants filed by the company, taken from the published results lists of calls (FENG, FENX, FERS, KPO and others): application number, measure, project title, evaluation status (selected for funding, advanced to stage II, evaluated positively, not selected for lack of funds, evaluated negatively, withdrawn), date of the list, total/eligible cost, requested and recommended grant, and whether the grant agreement has already been signed
       - `get_company_public_benefit` — public benefit organisation (OPP) status of a foundation or association
       - `get_company_news` — news the company published on its own website (and on Compabase): title, link, publication date and short description, newest first
       - `get_company_financial_documents` — the list of documents the company filed to the KRS Financial Documents Repository (RDF): document kind, period and format (XML or PDF), newest first
@@ -3023,6 +3029,24 @@ paths:
             application/json:
               schema: {"type": "object", "additionalProperties": true}
 
+  /tools/get_company_purchase_inquiries:
+    post:
+      tags: [Tools]
+      summary: get_company_purchase_inquiries
+      operationId: get_company_purchase_inquiries
+      description: "Get requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years — what it is buying, when, offer deadline, status (accepting offers / awarded / closed), order type, CPV codes, place and EU project number, with a link to each notice. Useful as a buying signal. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
   /tools/get_company_patents:
     post:
       tags: [Tools]
@@ -3041,12 +3065,102 @@ paths:
             application/json:
               schema: {"type": "object", "additionalProperties": true}
 
-  /tools/get_company_purchase_inquiries:
+  /tools/get_company_product_recalls:
     post:
       tags: [Tools]
-      summary: get_company_purchase_inquiries
-      operationId: get_company_purchase_inquiries
-      description: "Get requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years — what it is buying, when, offer deadline, status (accepting offers / awarded / closed), order type, CPV codes, place and EU project number, with a link to each notice. Useful as a buying signal. Identify by name, KRS or NIP."
+      summary: get_company_product_recalls
+      operationId: get_company_product_recalls
+      description: "Get product recalls and safety actions involving the company: decisions of the Polish Chief Pharmaceutical Inspector (GIF) on medicinal products where the company is the marketing authorisation holder (withdrawal, suspension, ban, readmission) and public warnings of the Chief Sanitary Inspectorate (GIS) on food, cosmetics and food-contact materials where the company is the producer or distributor. Date, product, strength/form or batch, action and link, plus details read from the decision PDF or warning page: batch numbers with expiry dates, package, GTIN, marketing authorisation number, short cause, reason and recommended actions, and the retail chain that sold the product. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_healthcare:
+    post:
+      tags: [Tools]
+      summary: get_company_healthcare
+      operationId: get_company_healthcare
+      description: "Get the company's entry in the Polish register of healthcare providers (RPWDL): for medical entities the facilities it runs (hospital / inpatient / outpatient, address, contact, opening date, medical units and specialties, number of beds), results of inspections and quality accreditations; for individual medical practices (sole proprietors) the profession, field of medicine and places where services are provided. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_telecom_register:
+    post:
+      tags: [Tools]
+      summary: get_company_telecom_register
+      operationId: get_company_telecom_register
+      description: "Get the company's entry in the Polish register of telecommunications undertakings kept by the Office of Electronic Communications (UKE): register number, entry and removal date, telecommunications services provided (fixed and mobile internet access, interpersonal communications, retail/wholesale), network types (fibre, cable, DSL, wireless, mobile) and area of operation. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_penalties:
+    post:
+      tags: [Tools]
+      summary: get_company_penalties
+      operationId: get_company_penalties
+      description: "Administrative fines imposed on the company by the Polish Financial Supervision Authority (KNF) and the President of the Personal Data Protection Office (UODO): date, authority, short case description and full description, amount in PLN (date may be missing for some KNF fines — year is then given), decision status (KNF: not final / final / reduced / annulled) and source link. UOKiK decisions are in get_company_competition_decisions. Keyed by NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_building_permits:
+    post:
+      tags: [Tools]
+      summary: get_company_building_permits
+      operationId: get_company_building_permits
+      description: "Building permits in which the company is the investor, from the Polish central register of building permit applications and decisions (RWDZ, GUNB), since 2016: decision date, project description (Polish), type of works (new construction, extension, demolition…), location with street address and cadastral parcels, building volume, issuing authority and decision number, plus totals (all time and last 12 months). A new permit signals upcoming investment (equipment, energy, hiring). Keyed by NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_grant_applications:
+    post:
+      tags: [Tools]
+      summary: get_company_grant_applications
+      operationId: get_company_grant_applications
+      description: "Applications for EU-funds and KPO (Recovery Plan) grants filed by the company, taken from the published results lists of calls (FENG, FENX, FERS, KPO and others): application number, measure, project title, evaluation status (selected for funding, advanced to stage II, evaluated positively, not selected for lack of funds, evaluated negatively, withdrawn), date of the list, total/eligible cost, requested and recommended grant, and whether the grant agreement has already been signed. A project selected for funding without a signed agreement means months of waiting for money (bridging loan, advisory). Keyed by NIP."
       requestBody:
         required: true
         content:
