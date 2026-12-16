@@ -513,6 +513,15 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "currency": {
+            "type": "string",
+            "enum": [
+              "pln",
+              "usd",
+              "eur"
+            ],
+            "description": "Currency for monetary filters (same as search_companies). Default: pln."
+          },
           "name": {
             "type": "string",
             "description": "Company name fragment (case-insensitive). Matches display name and full KRS name; legal-form suffixes like 'sp. z o.o.' are ignored."
@@ -551,47 +560,47 @@
           },
           "revenue_min": {
             "type": "number",
-            "description": "Minimum total revenue in PLN."
+            "description": "Minimum total revenue in `currency` (default PLN)."
           },
           "revenue_max": {
             "type": "number",
-            "description": "Maximum total revenue in PLN."
+            "description": "Maximum total revenue in `currency` (default PLN)."
           },
           "profit_min": {
             "type": "number",
-            "description": "Minimum net profit in PLN."
+            "description": "Minimum net profit in `currency` (default PLN)."
           },
           "profit_max": {
             "type": "number",
-            "description": "Maximum net profit in PLN."
+            "description": "Maximum net profit in `currency` (default PLN)."
           },
           "profit_operating_min": {
             "type": "number",
-            "description": "Minimum operating profit in PLN."
+            "description": "Minimum operating profit in `currency` (default PLN)."
           },
           "profit_operating_max": {
             "type": "number",
-            "description": "Maximum operating profit in PLN."
+            "description": "Maximum operating profit in `currency` (default PLN)."
           },
           "total_assets_min": {
             "type": "number",
-            "description": "Minimum total assets in PLN."
+            "description": "Minimum total assets in `currency` (default PLN)."
           },
           "total_assets_max": {
             "type": "number",
-            "description": "Maximum total assets in PLN."
+            "description": "Maximum total assets in `currency` (default PLN)."
           },
           "ebitda_min": {
             "type": "number",
-            "description": "Minimum EBITDA in PLN."
+            "description": "Minimum EBITDA in `currency` (default PLN)."
           },
           "ebitda_max": {
             "type": "number",
-            "description": "Maximum EBITDA in PLN."
+            "description": "Maximum EBITDA in `currency` (default PLN)."
           },
           "financial_debt_min": {
             "type": "number",
-            "description": "Minimum financial debt (loans, borrowings, bonds, finance leases and other financial liabilities, latest statement). In PLN."
+            "description": "Minimum financial debt (loans, borrowings, bonds, finance leases and other financial liabilities, latest statement), in `currency` (default PLN)."
           },
           "financial_debt_max": {
             "type": "number",
@@ -640,19 +649,19 @@
           },
           "capital_min": {
             "type": "number",
-            "description": "Minimum share capital in PLN."
+            "description": "Minimum share capital in `currency` (default PLN)."
           },
           "capital_max": {
             "type": "number",
-            "description": "Maximum share capital in PLN."
+            "description": "Maximum share capital in `currency` (default PLN)."
           },
           "estimated_value_min": {
             "type": "number",
-            "description": "Minimum Ohlson estimated equity value in PLN."
+            "description": "Minimum Ohlson estimated equity value in `currency` (default PLN)."
           },
           "estimated_value_max": {
             "type": "number",
-            "description": "Maximum Ohlson estimated equity value in PLN."
+            "description": "Maximum Ohlson estimated equity value in `currency` (default PLN)."
           },
           "registration_date_min": {
             "type": "string",
@@ -2441,7 +2450,7 @@
     {
       "name": "export_companies",
       "title": "Export Companies to CSV",
-      "description": "Bulk file export of companies matching filters (CSV / XLSX / JSON). Up to 500 rows per call. Default `fields=contacts_only`: name, NIP, KRS, city, email, phone, website — small enough to use in-chat. `fields=summary` adds location, PKD, latest revenue/profit. `fields=full` is the complete dump (change history, rankings, people, enrichments, CSV twins) and often exceeds MCP client limits. Consumes export quota only after the file is built successfully. A short list of emails is also available directly from search_companies with fields=contacts_only.",
+      "description": "Bulk file export of companies matching filters (CSV / XLSX / JSON). Up to 500 rows per call. Default `fields=contacts_only`: name, NIP, KRS, city, email, phone, website — small enough to use in-chat. `fields=summary` adds location, PKD, latest revenue/profit. `fields=full` is the complete dump (change history, rankings, people, enrichments, CSV twins) and often exceeds MCP client limits. Consumes export quota only after the file is built successfully. Accepts the same filters as search_companies / count_companies (financials in `currency`, debt, ownership, NAICS, services); companies are picked largest revenue first; amounts in the file itself are in PLN. A short list of emails is also available directly from search_companies with fields=contacts_only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2477,17 +2486,143 @@
             "type": "string",
             "description": "Match any PKD code in the company's activity list (not just primary)."
           },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "pln",
+              "usd",
+              "eur"
+            ],
+            "description": "Currency for monetary filters (same as search_companies). Default: pln."
+          },
+          "legal_form": {
+            "type": "string",
+            "description": "Legal form fragment."
+          },
           "revenue_min": {
             "type": "number",
-            "description": "Minimum total revenue."
+            "description": "Minimum total revenue in `currency` (default PLN)."
           },
           "revenue_max": {
             "type": "number",
-            "description": "Maximum total revenue."
+            "description": "Maximum total revenue in `currency` (default PLN)."
+          },
+          "profit_min": {
+            "type": "number",
+            "description": "Minimum net profit in `currency` (default PLN)."
+          },
+          "profit_max": {
+            "type": "number",
+            "description": "Maximum net profit in `currency` (default PLN)."
+          },
+          "profit_operating_min": {
+            "type": "number",
+            "description": "Minimum operating profit in `currency` (default PLN)."
+          },
+          "profit_operating_max": {
+            "type": "number",
+            "description": "Maximum operating profit in `currency` (default PLN)."
+          },
+          "total_assets_min": {
+            "type": "number",
+            "description": "Minimum total assets in `currency` (default PLN)."
+          },
+          "total_assets_max": {
+            "type": "number",
+            "description": "Maximum total assets in `currency` (default PLN)."
+          },
+          "ebitda_min": {
+            "type": "number",
+            "description": "Minimum EBITDA in `currency` (default PLN)."
+          },
+          "ebitda_max": {
+            "type": "number",
+            "description": "Maximum EBITDA in `currency` (default PLN)."
+          },
+          "financial_debt_min": {
+            "type": "number",
+            "description": "Minimum financial debt (loans, borrowings, bonds, finance leases and other financial liabilities, latest statement), in `currency` (default PLN)."
+          },
+          "financial_debt_max": {
+            "type": "number",
+            "description": "Maximum financial debt."
+          },
+          "net_debt_min": {
+            "type": "number",
+            "description": "Minimum net debt = financial debt minus cash. Negative = net cash (e.g. net_debt_max: 0 finds companies with more cash than debt)."
+          },
+          "net_debt_max": {
+            "type": "number",
+            "description": "Maximum net debt. Negative allowed."
+          },
+          "net_debt_to_ebitda_min": {
+            "type": "number",
+            "description": "Minimum net debt / EBITDA (leverage multiple, only companies with EBITDA > 0). Negative = net cash."
+          },
+          "net_debt_to_ebitda_max": {
+            "type": "number",
+            "description": "Maximum net debt / EBITDA, e.g. 3 for leverage up to 3x."
+          },
+          "ownership_structure": {
+            "type": "string",
+            "enum": [
+              "pl_independent",
+              "pl_group",
+              "foreign_group"
+            ],
+            "description": "Ownership: pl_independent = Polish company controlled by individuals; pl_group = part of a Polish group (a Polish company holds ≥50%); foreign_group = foreign shareholders ≥50% or foreign parent (GLEIF / CRBR)."
+          },
+          "family_business": {
+            "type": "boolean",
+            "description": "true = family business (people with the same surname hold ≥50%)."
+          },
+          "naics": {
+            "type": "string",
+            "description": "Detailed industry: NAICS 6-digit codes, comma-separated (any of them), e.g. '541511,541512'. AI classification of what the company actually does."
+          },
+          "service": {
+            "type": "string",
+            "description": "Service the company offers (Compabase services dictionary, from company websites): service name in Polish/English/German, e.g. 'księgowość', 'heat pumps', or slugs from compabase.com/services, comma-separated (any of them)."
+          },
+          "niche": {
+            "type": "string",
+            "description": "Detailed industry in words (Polish, English or German), matched against the company's niche, e.g. 'opakowania', 'software house', 'catering', 'Verpackungen'."
+          },
+          "capital_min": {
+            "type": "number",
+            "description": "Minimum share capital in `currency` (default PLN)."
+          },
+          "capital_max": {
+            "type": "number",
+            "description": "Maximum share capital in `currency` (default PLN)."
+          },
+          "estimated_value_min": {
+            "type": "number",
+            "description": "Minimum Ohlson estimated equity value in `currency` (default PLN)."
+          },
+          "estimated_value_max": {
+            "type": "number",
+            "description": "Maximum Ohlson estimated equity value in `currency` (default PLN)."
+          },
+          "registration_date_min": {
+            "type": "string",
+            "description": "Earliest KRS registration date, YYYY-MM-DD (inclusive). For newly registered companies use today's date for both registration_date_min and registration_date_max."
+          },
+          "registration_date_max": {
+            "type": "string",
+            "description": "Latest KRS registration date, YYYY-MM-DD (inclusive)."
           },
           "is_active": {
             "type": "boolean",
-            "description": "true = active companies only."
+            "description": "true = active only, false = closed only. Omit for all."
+          },
+          "has_email": {
+            "type": "boolean",
+            "description": "true = only companies with email on record. Omit otherwise."
+          },
+          "has_website": {
+            "type": "boolean",
+            "description": "true = only companies with website on record. Omit otherwise."
           },
           "format": {
             "type": "string",
