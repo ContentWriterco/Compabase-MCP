@@ -1227,6 +1227,68 @@
       }
     },
     {
+      "name": "get_company_bonds",
+      "title": "Get Company Bonds Listed on Catalyst",
+      "description": "Get bonds of the company currently listed on Catalyst (GPW and BondSpot debt market): bond code, series, ISIN, market, outstanding value in trading and currency, nominal value, interest terms (e.g. WIBOR 3M + margin or fixed rate, in PL/EN/DE), current coupon rate, maturity date and whether the issue is secured. Nearest maturity first. Shows a company's market debt and upcoming redemptions. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Bonds Listed on Catalyst",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_current_reports",
+      "title": "Get Company ESPI/EBI Current Reports",
+      "description": "Get current reports (ESPI and EBI) published by a company listed on GPW or NewConnect in the last two years: publication date and time, kind (ESPI or EBI), report title in Polish (e.g. significant contracts, share issues, management board changes, shareholder notifications, periodic report dates) and a link to the full text. Newest first, with the total number of reports. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of reports (1–500, default 100)."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company ESPI/EBI Current Reports",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "get_company_patents",
       "title": "Get Company Patents and Utility Models (UPRP)",
       "description": "Get Polish patents (inventions) and utility models held or applied for by the company at the Patent Office of the Republic of Poland (UPRP): title in Polish and English, type, status (granted and in force / pending application / inactive), filing date, grant number and date, main IPC class with its technical field name (PL/EN/DE), end of the maximum protection term, co-owner companies, link to the UPRP record. Counts of granted and pending rights and the company's main technical fields. Identify by name, KRS or NIP.",
@@ -1344,8 +1406,8 @@
     },
     {
       "name": "get_company_penalties",
-      "title": "Company fines (KNF, UODO)",
-      "description": "Administrative fines imposed on the company by the Polish Financial Supervision Authority (KNF) and the President of the Personal Data Protection Office (UODO): date, authority, short case description and full description, amount in PLN (date may be missing for some KNF fines — year is then given), decision status (KNF: not final / final / reduced / annulled) and source link. UOKiK decisions are in get_company_competition_decisions. Keyed by NIP.",
+      "title": "Company fines (KNF, UODO, UKE, European Commission)",
+      "description": "Administrative fines imposed on the company by the Polish Financial Supervision Authority (KNF) the President of the Personal Data Protection Office (UODO), the President of the Office of Electronic Communications (UKE) and the European Commission (antitrust and cartel decisions, amount in EUR): date, authority, short case description and full description, amount in PLN (date may be missing for some KNF fines — year is then given), decision status (KNF: not final / final / reduced / annulled) and source link. UOKiK decisions are in get_company_competition_decisions. Keyed by NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1364,7 +1426,7 @@
         }
       },
       "annotations": {
-        "title": "Company fines (KNF, UODO)",
+        "title": "Company fines (KNF, UODO, UKE, European Commission)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2713,7 +2775,7 @@
     {
       "name": "set_webhook_url",
       "title": "Configure Webhook URL",
-      "description": "Configure, view, or remove webhook for watchlist event notifications. Events (default: all, one per data source): watchlist.company_changed, watchlist.contact_changed, watchlist.status_changed, watchlist.bank_accounts_changed, watchlist.company_removed_from_registry, watchlist.board_changed, watchlist.ownership_changed, watchlist.beneficiaries_changed, watchlist.group_changed, watchlist.financials_updated, watchlist.filing_overdue, watchlist.stock_market, watchlist.real_estate, watchlist.insolvency, watchlist.court_gazette, watchlist.secured_liabilities, watchlist.sanctions, watchlist.competition_decision, watchlist.product_recalls, watchlist.financial_supervision, watchlist.public_tenders, watchlist.public_contracts, watchlist.eu_tenders, watchlist.procurement_dispute, watchlist.purchase_inquiries, watchlist.public_aid, watchlist.eu_funds, watchlist.licenses, watchlist.facilities, watchlist.nfz, watchlist.company_news, watchlist.media_mention, watchlist.website_changed, watchlist.trademarks, watchlist.patents, watchlist.job_offers. Each POST carries a unique id (retries keep it), event, occurred_at, company (registry_number, nip, name), summary_pl/summary_en/summary_de, source, source_url, data (the new entries) and previous (for changes); signed with X-Compabase-Signature-256: sha256=<HMAC of the body with the webhook secret>. Failed deliveries are retried for about 8 hours.",
+      "description": "Configure, view, or remove webhook for watchlist event notifications. Events (default: all, one per data source): watchlist.company_changed, watchlist.contact_changed, watchlist.status_changed, watchlist.bank_accounts_changed, watchlist.company_removed_from_registry, watchlist.board_changed, watchlist.ownership_changed, watchlist.beneficiaries_changed, watchlist.group_changed, watchlist.financials_updated, watchlist.filing_overdue, watchlist.stock_market, watchlist.bonds, watchlist.current_reports, watchlist.real_estate, watchlist.insolvency, watchlist.court_gazette, watchlist.secured_liabilities, watchlist.sanctions, watchlist.competition_decision, watchlist.penalties, watchlist.product_recalls, watchlist.financial_supervision, watchlist.public_tenders, watchlist.public_contracts, watchlist.eu_tenders, watchlist.procurement_dispute, watchlist.purchase_inquiries, watchlist.public_aid, watchlist.eu_funds, watchlist.licenses, watchlist.facilities, watchlist.nfz, watchlist.company_news, watchlist.media_mention, watchlist.website_changed, watchlist.trademarks, watchlist.patents, watchlist.job_offers. Each POST carries a unique id (retries keep it), event, occurred_at, company (registry_number, nip, name), summary_pl/summary_en/summary_de, source, source_url, data (the new entries) and previous (for changes); signed with X-Compabase-Signature-256: sha256=<HMAC of the body with the webhook secret>. Failed deliveries are retried for about 8 hours.",
       "inputSchema": {
         "type": "object",
         "required": [
