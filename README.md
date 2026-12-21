@@ -6,7 +6,7 @@
 [![Docs](https://img.shields.io/badge/Docs-Interactive_Redoc-blue)](https://compabase.com/docs/mcp/)
 [![Free Tier](https://img.shields.io/badge/Free_Tier-Available-brightgreen)](https://compabase.com/mcp)
 
-**Compabase MCP** is a [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI assistants – Claude, Cursor, Windsurf, VS Code, and any MCP-compatible client – direct access to **3 million+ Polish companies** from the **KRS (National Court Register)** and **CEIDG** registries, plus financials, people, rankings and <!-- registers:start -->44 public-register datasets: state aid (SUDOP), EU funds projects, EU direct-management grants (FTS), public tenders (BZP), energy licences (URE), public contracts (CRU), NFZ contracts, capital groups (GLEIF), NFZ waiting lists, trademarks (UPRP), CIT returns (Ministry of Finance), CAP agricultural payments, requests for quotation (Baza Konkurencyjności), bonds, current reports, patents and utility models (UPRP), product recalls, healthcare providers (RPWDL), telecom register (UKE), administrative fines, building permits, EU and KPO grant applications, public benefit status (OPP), company news, financial filings (RDF), rail punctuality (PKP PLK), places of business, UOKiK decisions, media mentions, housing prices, procurement appeal rulings (KIO), waste register (BDO), road transport licences (KREPTD), GPW listings, EU tenders (TED), court gazette notices (MSiG), sanctions and PEP lists, insolvency proceedings (KRZ), KNF licences, company website facts, secured liabilities, real estate, beneficial owners (CRBR), articles of association (RAR)<!-- registers:end -->.
+**Compabase MCP** is a [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI assistants – Claude, Cursor, Windsurf, VS Code, and any MCP-compatible client – direct access to **3 million+ Polish companies** from the **KRS (National Court Register)** and **CEIDG** registries, plus financials, people, rankings and <!-- registers:start -->53 public-register datasets: state aid (SUDOP), EU funds projects, EU direct-management grants (FTS), public tenders (BZP), energy licences (URE), public contracts (CRU), NFZ contracts, capital groups (GLEIF), NFZ waiting lists, trademarks (UPRP), CIT returns (Ministry of Finance), CAP agricultural payments, requests for quotation (Baza Konkurencyjności), bonds, emissions, medicinal products, food products, industrial designs, aeo, geological concessions, energy auctions, investment support, state ownership, current reports, patents and utility models (UPRP), product recalls, healthcare providers (RPWDL), telecom register (UKE), administrative fines, building permits, EU and KPO grant applications, public benefit status (OPP), company news, financial filings (RDF), rail punctuality (PKP PLK), places of business, UOKiK decisions, media mentions, housing prices, procurement appeal rulings (KIO), waste register (BDO), road transport licences (KREPTD), GPW listings, EU tenders (TED), court gazette notices (MSiG), sanctions and PEP lists, insolvency proceedings (KRZ), KNF licences, company website facts, secured liabilities, real estate, beneficial owners (CRBR), articles of association (RAR)<!-- registers:end -->.
 
 Ask in plain language. The model maps prompts to structured tools over Streamable HTTP (JSON-RPC 2.0).
 
@@ -80,7 +80,7 @@ Live traffic is always `POST https://compabase.com/api/mcp` with `method: tools/
 Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com/docs/mcp/).
 
 <!-- tools:start -->
-77 tools on the full server (generated from the live `tools/list`).
+89 tools on the full server (generated from the live `tools/list`).
 
 ### Onboarding (no key)
 
@@ -121,6 +121,15 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 | `get_company_agricultural_payments` | Get EU Common Agricultural Policy (CAP) payments received by a company, cooperative or producer group from the official beneficiary list of the Polish… |
 | `get_company_purchase_inquiries` | Get requests for quotation the company published as a buyer in the Polish EU-funds competitiveness database (Baza Konkurencyjności) over the last two years |
 | `get_company_bonds` | Get bonds of the company currently listed on Catalyst (GPW and BondSpot debt market): bond code, series, ISIN, market, outstanding value in trading and… |
+| `get_company_emissions` | CO2 emissions of the company's installations (and aircraft/maritime operators) in the EU Emissions Trading System: installation, activity, permit, verified… |
+| `get_company_medicinal_products` | Medicinal products (human and veterinary) authorised in Poland where the company is the marketing authorisation holder or a Polish manufacturer/importer… |
+| `get_company_food_products` | Food supplements, fortified foods and foods for special purposes the company notified to the Chief Sanitary Inspectorate (GIS): count by category and product… |
+| `get_company_industrial_designs` | Polish industrial designs (UPRP) held by the company: product, registration number, Locarno class, filing/registration date, protection end and status… |
+| `get_company_aeo` | Authorised Economic Operator (AEO) status of the company: AEOC / AEOS / AEOF, effective date, issuing customs office |
+| `get_company_geological_concessions` | Geological concessions held by the company (Minister of Climate and Environment): oil and gas exploration/production, coal-bed methane, underground storage… |
+| `get_company_energy_auctions` | Energy auctions won by the company (URE): renewable energy (AZ/AD), cogeneration premium, offshore wind and capacity market contracts |
+| `get_company_investment_support` | Polish Investment Zone support decisions (CIT/PIT exemption for new investments) granted to the company: decision number, zone, date, maximum public aid in PLN |
+| `get_company_state_ownership` | Whether the State Treasury is a shareholder of the company: share in % (when known) and who exercises the shareholder rights (ministry, government… |
 | `get_company_current_reports` | Get current reports (ESPI and EBI) published by a company listed on GPW or NewConnect in the last two years: publication date and time, kind (ESPI or EBI)… |
 | `get_company_patents` | Get Polish patents (inventions) and utility models held or applied for by the company at the Patent Office of the Republic of Poland (UPRP): title in Polish… |
 | `get_company_product_recalls` | Get product recalls and safety actions involving the company: decisions of the Polish Chief Pharmaceutical Inspector (GIF) on medicinal products where the… |
@@ -178,6 +187,14 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 | `delete_byok_key` | Remove a configured BYOK provider key |
 | `add_watchlist_batch` | Add multiple companies to watchlist in one call |
 | `set_notification_preferences` | Get or update email notification preferences for watchlist changes |
+
+### Other
+
+| Tool | Purpose |
+|------|---------|
+| `get_niche_overview` | Get an overview of a market niche (NAICS 6-digit, Compabase AI classification of what companies actually do): market size by year (sum of revenue and EBITDA… |
+| `list_my_lists` | Lists of the signed-in user's companies (tab „Listy”): every company export from /companies and every data set delivered by Compabase is saved as a list |
+| `get_my_list_companies` | Companies on one of the user's lists (list_id from list_my_lists): name, KRS/NIP, KRS or JDG, city, region, niche, revenue, net profit, e-mail, website, phone |
 <!-- tools:end -->
 
 ---

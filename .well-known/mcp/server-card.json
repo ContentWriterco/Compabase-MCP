@@ -281,6 +281,10 @@
             "type": "string",
             "description": "Detailed industry: NAICS 6-digit codes, comma-separated (any of them), e.g. '541511,541512'. AI classification of what the company actually does."
           },
+          "naics_primary_only": {
+            "type": "boolean",
+            "description": "With naics: true = only companies whose MAIN niche is one of these codes (the same set as get_niche_overview market statistics); default also matches the secondary niche."
+          },
           "service": {
             "type": "string",
             "description": "Service the company offers (Compabase services dictionary, from company websites): service name in Polish/English/German, e.g. 'księgowość', 'heat pumps', or slugs from compabase.com/services, comma-separated (any of them)."
@@ -638,6 +642,10 @@
           "naics": {
             "type": "string",
             "description": "Detailed industry: NAICS 6-digit codes, comma-separated (any of them), e.g. '541511,541512'. AI classification of what the company actually does."
+          },
+          "naics_primary_only": {
+            "type": "boolean",
+            "description": "With naics: true = only companies whose MAIN niche is one of these codes (the same set as get_niche_overview market statistics); default also matches the secondary niche."
           },
           "service": {
             "type": "string",
@@ -1256,6 +1264,267 @@
       }
     },
     {
+      "name": "get_company_emissions",
+      "title": "Get Company CO2 Emissions (EU ETS)",
+      "description": "CO2 emissions of the company's installations (and aircraft/maritime operators) in the EU Emissions Trading System: installation, activity, permit, verified emissions and free allowances per year since 2008, permit status. Keyed by NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company CO2 Emissions (EU ETS)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_medicinal_products",
+      "title": "Get Company Medicinal Products",
+      "description": "Medicinal products (human and veterinary) authorised in Poland where the company is the marketing authorisation holder or a Polish manufacturer/importer: name, substance, strength, form, ATC, supply category, authorisation number and validity, parallel import. Keyed by NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Medicinal Products",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_food_products",
+      "title": "Get Company Notified Food Products",
+      "description": "Food supplements, fortified foods and foods for special purposes the company notified to the Chief Sanitary Inspectorate (GIS): count by category and product list. Keyed by NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Notified Food Products",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_industrial_designs",
+      "title": "Get Company Industrial Designs",
+      "description": "Polish industrial designs (UPRP) held by the company: product, registration number, Locarno class, filing/registration date, protection end and status, co-owners, image link. Keyed by NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Industrial Designs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_aeo",
+      "title": "Get Company AEO Status",
+      "description": "Authorised Economic Operator (AEO) status of the company: AEOC / AEOS / AEOF, effective date, issuing customs office. Signals regular export/import. Keyed by NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company AEO Status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_geological_concessions",
+      "title": "Get Company Geological Concessions",
+      "description": "Geological concessions held by the company (Minister of Climate and Environment): oil and gas exploration/production, coal-bed methane, underground storage, thermal waters — number, name, type, granted and valid-until date. Keyed by NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Geological Concessions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_energy_auctions",
+      "title": "Get Company Energy Auction Wins",
+      "description": "Energy auctions won by the company (URE): renewable energy (AZ/AD), cogeneration premium, offshore wind and capacity market contracts — auction, date, capacity obligation in MW, link to results. Keyed by NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Energy Auction Wins",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_investment_support",
+      "title": "Get Company Investment Zone Support Decisions",
+      "description": "Polish Investment Zone support decisions (CIT/PIT exemption for new investments) granted to the company: decision number, zone, date, maximum public aid in PLN. Keyed by NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company Investment Zone Support Decisions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_state_ownership",
+      "title": "Get Company State Treasury Ownership",
+      "description": "Whether the State Treasury is a shareholder of the company: share in % (when known) and who exercises the shareholder rights (ministry, government plenipotentiary, ARP etc.). Keyed by KRS/NIP. Identify by name, KRS or NIP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company name when KRS/NIP is unknown."
+          },
+          "krs": {
+            "type": "string",
+            "description": "KRS registry number."
+          },
+          "nip": {
+            "type": "string",
+            "description": "NIP tax number."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Company State Treasury Ownership",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "get_company_current_reports",
       "title": "Get Company ESPI/EBI Current Reports",
       "description": "Get current reports (ESPI and EBI) published by a company listed on GPW or NewConnect in the last two years: publication date and time, kind (ESPI or EBI), report title in Polish (e.g. significant contracts, share issues, management board changes, shareholder notifications, periodic report dates) and a link to the full text. Newest first, with the total number of reports. Identify by name, KRS or NIP.",
@@ -1638,6 +1907,35 @@
       }
     },
     {
+      "name": "get_niche_overview",
+      "title": "Get Market Niche Overview",
+      "description": "Get an overview of a market niche (NAICS 6-digit, Compabase AI classification of what companies actually do): market size by year (sum of revenue and EBITDA from KRS financial statements of companies whose main niche it is, in PLN/EUR/USD), like-for-like growth, filing completeness, EBITDA margin and net debt / EBITDA quartiles, top 3 / top 10 revenue share, 20 largest and 10 fastest-growing companies, ownership mix, regions, PKD 2025 codes and related niches. Identify the niche by NAICS code (page compabase.com/naics/<code>), slug or name. List the niche's companies with search_companies (naics + naics_primary_only=true).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "naics": {
+            "type": "string",
+            "description": "NAICS 6-digit code, e.g. '621511'."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Niche page slug, e.g. 'medical-laboratories'."
+          },
+          "name": {
+            "type": "string",
+            "description": "Niche name in Polish, English or German, e.g. 'medical laboratories'."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get Market Niche Overview",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "get_company_rail_punctuality",
       "title": "Get Train Punctuality of Rail Carrier",
       "description": "Get train punctuality of a Polish passenger rail carrier from PKP PLK open rail data: number of runs, share on time (arrival at the final station under 6 minutes late), average delay, cancellations, comparison with all carriers in Poland and rank, day-by-day series, punctuality by category/line, worst trains and runs. Identify company by name, KRS, or NIP.",
@@ -1706,7 +2004,7 @@
     {
       "name": "get_company_competition_decisions",
       "title": "Get UOKiK Decisions",
-      "description": "Get decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party — decision number, date, area (merger control, collective consumer interests, unfair terms, product safety, fuel quality, cartels, abuse of dominance, contractual advantage, payment delays) and link to the decision. Parties are matched by name and seat. Identify company by name, KRS, or NIP.",
+      "description": "Get decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party — decision number, date, area (merger control, collective consumer interests, unfair terms, product safety, fuel quality, cartels, abuse of dominance, contractual advantage, payment delays), outcome, fine amount and link to the decision. Filter by area and minimum amount, sort by amount. Appeals against provincial Trade Inspection fines are skipped unless requested. Parties are matched by name and seat. Identify company by name, KRS, or NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1721,6 +2019,30 @@
           "nip": {
             "type": "string",
             "description": "NIP tax number (preferred)."
+          },
+          "category": {
+            "type": "string",
+            "description": "Only decisions in these areas, comma-separated: mergers, consumer_interests, unfair_terms, product_safety, fuel_quality, conformity, cartels, dominance, contractual_advantage, payment_delays, trade_inspection, other."
+          },
+          "min_amount": {
+            "type": "number",
+            "description": "Only decisions with an amount (fine or costs) of at least this many PLN."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "date",
+              "amount"
+            ],
+            "description": "Order: newest first (default) or highest amount first."
+          },
+          "include_trade_inspection": {
+            "type": "boolean",
+            "description": "Include appeals against fines of the provincial Trade Inspection (WIIH), skipped by default (default false)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max decisions (default 50, max 300)."
           }
         }
       },
@@ -1735,7 +2057,7 @@
     {
       "name": "get_company_media_mentions",
       "title": "Get Company Media Mentions",
-      "description": "Get articles about the company in Polish news media — more than 4,000 national, business, trade and local news sites monitored every 15 minutes (archive from January 2026). Only articles with the company named in the headline, each match checked by an AI model. One item = one story: headline (pl/en/de), site, first publication date, link, event type (contract, financial results, new product, investment, lawsuit or penalty, M&A, management change, layoffs, bankruptcy…) and the other sites carrying the same story. KRS companies only. Identify company by name, KRS, or NIP.",
+      "description": "Get articles about the company in Polish news media — more than 4,000 national, business, trade and local news sites monitored every 15 minutes (archive from January 2026). Only articles with the company named in the headline, each match checked by an AI model. One item = one story: headline (pl/en/de), site, first publication date, link, event type (contract, financial results, new product, investment, lawsuit or penalty, M&A, management change, layoffs, bankruptcy…), article lead and the other sites carrying the same story. Filter by event_type and since/until dates. KRS companies only. Identify company by name, KRS, or NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1763,6 +2085,22 @@
           "limit": {
             "type": "integer",
             "description": "Max stories, newest first (default 20, max 50)."
+          },
+          "event_type": {
+            "type": "string",
+            "description": "Only stories of these event types, comma-separated: contract, financial_results, new_product_or_service, investment, penalty_or_legal_dispute, stock_market, merger_or_acquisition, management_change, accident_or_outage, layoffs_or_restructuring, award_or_ranking, bankruptcy."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only stories first published on or after this date (YYYY-MM-DD)."
+          },
+          "until": {
+            "type": "string",
+            "description": "Only stories first published on or before this date (YYYY-MM-DD)."
+          },
+          "include_lead": {
+            "type": "boolean",
+            "description": "Include the article lead (first paragraph; default true)."
           }
         }
       },
@@ -2332,6 +2670,85 @@
       }
     },
     {
+      "name": "list_my_lists",
+      "title": "List My Company Lists",
+      "description": "Lists of the signed-in user's companies (tab „Listy”): every company export from /companies and every data set delivered by Compabase is saved as a list. Returns list_id, name (null = unnamed export), source (export/delivery/manual), number of companies, date and the export filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List My Company Lists",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_my_list_companies",
+      "title": "Get Companies on My List",
+      "description": "Companies on one of the user's lists (list_id from list_my_lists): name, KRS/NIP, KRS or JDG, city, region, niche, revenue, net profit, e-mail, website, phone. Paging with limit/offset; sort by revenue, profit_net, total_assets, ebitda, equity, estimated_value, revenue_growth, capital, registration_date, name, city, region (dir asc/desc).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "List id from list_my_lists."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max results (default: 20, max: 100)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Pagination offset (default: 0)."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "revenue",
+              "profit_net",
+              "total_assets",
+              "ebitda",
+              "equity",
+              "estimated_value",
+              "revenue_growth",
+              "capital",
+              "registration_date",
+              "name",
+              "city",
+              "region",
+              "nip",
+              "postal_code"
+            ],
+            "description": "Sort column (default: list order)."
+          },
+          "dir": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Sort direction (default: desc)."
+          }
+        },
+        "required": [
+          "list_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get Companies on My List",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "add_to_watchlist",
       "title": "Add Company to Watchlist",
       "description": "Add a company to the user's watchlist. Identify by KRS (10-digit) or NIP (10-digit). Supports both KRS companies and CEIDG sole proprietorships (via NIP).",
@@ -2642,6 +3059,10 @@
             "type": "string",
             "description": "Detailed industry: NAICS 6-digit codes, comma-separated (any of them), e.g. '541511,541512'. AI classification of what the company actually does."
           },
+          "naics_primary_only": {
+            "type": "boolean",
+            "description": "With naics: true = only companies whose MAIN niche is one of these codes (the same set as get_niche_overview market statistics); default also matches the secondary niche."
+          },
           "service": {
             "type": "string",
             "description": "Service the company offers (Compabase services dictionary, from company websites): service name in Polish/English/German, e.g. 'księgowość', 'heat pumps', or slugs from compabase.com/services, comma-separated (any of them)."
@@ -2775,7 +3196,7 @@
     {
       "name": "set_webhook_url",
       "title": "Configure Webhook URL",
-      "description": "Configure, view, or remove webhook for watchlist event notifications. Events (default: all, one per data source): watchlist.company_changed, watchlist.contact_changed, watchlist.status_changed, watchlist.bank_accounts_changed, watchlist.company_removed_from_registry, watchlist.board_changed, watchlist.ownership_changed, watchlist.beneficiaries_changed, watchlist.group_changed, watchlist.financials_updated, watchlist.filing_overdue, watchlist.stock_market, watchlist.bonds, watchlist.current_reports, watchlist.real_estate, watchlist.insolvency, watchlist.court_gazette, watchlist.secured_liabilities, watchlist.sanctions, watchlist.competition_decision, watchlist.penalties, watchlist.product_recalls, watchlist.financial_supervision, watchlist.public_tenders, watchlist.public_contracts, watchlist.eu_tenders, watchlist.procurement_dispute, watchlist.purchase_inquiries, watchlist.public_aid, watchlist.eu_funds, watchlist.licenses, watchlist.facilities, watchlist.nfz, watchlist.company_news, watchlist.media_mention, watchlist.website_changed, watchlist.trademarks, watchlist.patents, watchlist.job_offers. Each POST carries a unique id (retries keep it), event, occurred_at, company (registry_number, nip, name), summary_pl/summary_en/summary_de, source, source_url, data (the new entries) and previous (for changes); signed with X-Compabase-Signature-256: sha256=<HMAC of the body with the webhook secret>. Failed deliveries are retried for about 8 hours.",
+      "description": "Configure, view, or remove webhook for watchlist event notifications. Events (default: all, one per data source): watchlist.company_changed, watchlist.contact_changed, watchlist.status_changed, watchlist.bank_accounts_changed, watchlist.company_removed_from_registry, watchlist.board_changed, watchlist.ownership_changed, watchlist.beneficiaries_changed, watchlist.group_changed, watchlist.financials_updated, watchlist.filing_overdue, watchlist.stock_market, watchlist.energy_auctions, watchlist.medicinal_products, watchlist.industrial_designs, watchlist.bonds, watchlist.current_reports, watchlist.real_estate, watchlist.insolvency, watchlist.court_gazette, watchlist.secured_liabilities, watchlist.sanctions, watchlist.competition_decision, watchlist.penalties, watchlist.product_recalls, watchlist.financial_supervision, watchlist.public_tenders, watchlist.public_contracts, watchlist.eu_tenders, watchlist.procurement_dispute, watchlist.purchase_inquiries, watchlist.public_aid, watchlist.eu_funds, watchlist.licenses, watchlist.facilities, watchlist.nfz, watchlist.company_news, watchlist.media_mention, watchlist.website_changed, watchlist.trademarks, watchlist.patents, watchlist.job_offers. Each POST carries a unique id (retries keep it), event, occurred_at, company (registry_number, nip, name), summary_pl/summary_en/summary_de, source, source_url, data (the new entries) and previous (for changes); signed with X-Compabase-Signature-256: sha256=<HMAC of the body with the webhook secret>. Failed deliveries are retried for about 8 hours.",
       "inputSchema": {
         "type": "object",
         "required": [
