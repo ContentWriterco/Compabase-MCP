@@ -2057,7 +2057,7 @@
     {
       "name": "get_company_media_mentions",
       "title": "Get Company Media Mentions",
-      "description": "Get articles about the company in Polish news media — more than 4,000 national, business, trade and local news sites monitored every 15 minutes (archive from January 2026). Only articles with the company named in the headline, each match checked by an AI model. One item = one story: headline (pl/en/de), site, first publication date, link, event type (contract, financial results, new product, investment, lawsuit or penalty, M&A, management change, layoffs, bankruptcy…), article lead and the other sites carrying the same story. Filter by event_type and since/until dates. KRS companies only. Identify company by name, KRS, or NIP.",
+      "description": "Get articles about the company in Polish news media — more than 4,000 national, business, trade and local news sites monitored every 15 minutes (archive from January 2026). Articles about the company (named in the headline, or the main subject of the text), each match checked by an AI model. One item = one story: headline (pl/en/de), site, first publication date, link, event type (contract, financial results, new product, investment, lawsuit or penalty, M&A, management change, layoffs, bankruptcy…), article lead and the other sites carrying the same story. Filter by event_type and since/until dates. KRS companies only. Identify company by name, KRS, or NIP.",
       "inputSchema": {
         "type": "object",
         "properties": {
