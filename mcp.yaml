@@ -120,6 +120,9 @@ tags:
       - `get_company_food_products` — Food supplements, fortified foods and foods for special purposes the company notified to the Chief Sanitary Inspectorate (GIS): count by category and product list
       - `get_company_industrial_designs` — Polish industrial designs (UPRP) held by the company: product, registration number, Locarno class, filing/registration date, protection end and status, co-owners, image link
       - `get_company_aeo` — Authorised Economic Operator (AEO) status of the company: AEOC / AEOS / AEOF, effective date, issuing customs office
+      - `get_company_excise_register` — Excise status of the company: whether it is on the official list of intermediary coal entities (coal) or intermediary gas entities (gas) kept by the Polish revenue administration
+      - `get_company_professional_registers` — Professional register entries of the company or sole trader: tax adviser, company authorised to provide tax advice (KIDP), audit firm (PIBR) and notary office (Ministry of Justice)
+      - `get_company_excise_register` — Excise status of the company: whether it is on the official list of intermediary coal entities (coal) or intermediary gas entities (gas) kept by the Polish revenue administration
       - `get_company_geological_concessions` — Geological concessions held by the company (Minister of Climate and Environment): oil and gas exploration/production, coal-bed methane, underground storage, thermal waters
       - `get_company_energy_auctions` — Energy auctions won by the company (URE): renewable energy (AZ/AD), cogeneration premium, offshore wind and capacity market contracts
       - `get_company_investment_support` — Polish Investment Zone support decisions (CIT/PIT exemption for new investments) granted to the company: decision number, zone, date, maximum public aid in PLN
@@ -3154,6 +3157,60 @@ paths:
       summary: get_company_aeo
       operationId: get_company_aeo
       description: "Authorised Economic Operator (AEO) status of the company: AEOC / AEOS / AEOF, effective date, issuing customs office. Signals regular export/import. Keyed by NIP. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_excise_register:
+    post:
+      tags: [Tools]
+      summary: get_company_excise_register
+      operationId: get_company_excise_register
+      description: "Excise status of the company: whether it is on the official list of intermediary coal entities (coal) or intermediary gas entities (gas) kept by the Polish revenue administration. Keyed by NIP. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_professional_registers:
+    post:
+      tags: [Tools]
+      summary: get_company_professional_registers
+      operationId: get_company_professional_registers
+      description: "Professional register entries of the company or sole trader: tax adviser, company authorised to provide tax advice (KIDP), audit firm (PIBR) and notary office (Ministry of Justice). Keyed by NIP. Identify by name, KRS or NIP."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","properties":{"name":{"type":"string","description":"Company name when KRS/NIP is unknown."},"krs":{"type":"string","description":"KRS registry number."},"nip":{"type":"string","description":"NIP tax number."}}}
+      responses:
+        '200':
+          description: Tool result (JSON)
+          content:
+            application/json:
+              schema: {"type": "object", "additionalProperties": true}
+
+  /tools/get_company_excise_register:
+    post:
+      tags: [Tools]
+      summary: get_company_excise_register
+      operationId: get_company_excise_register
+      description: "Excise status of the company: whether it is on the official list of intermediary coal entities (coal) or intermediary gas entities (gas) kept by the Polish revenue administration. Keyed by NIP. Identify by name, KRS or NIP."
       requestBody:
         required: true
         content:
