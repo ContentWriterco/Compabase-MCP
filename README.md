@@ -80,7 +80,7 @@ Live traffic is always `POST https://compabase.com/api/mcp` with `method: tools/
 Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com/docs/mcp/).
 
 <!-- tools:start -->
-92 tools on the full server (generated from the live `tools/list`).
+91 tools on the full server (generated from the live `tools/list`).
 
 ### Onboarding (no key)
 
@@ -128,7 +128,6 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 | `get_company_aeo` | Authorised Economic Operator (AEO) status of the company: AEOC / AEOS / AEOF, effective date, issuing customs office |
 | `get_company_excise_register` | Excise status of the company: whether it is on the official list of intermediary coal entities (coal) or intermediary gas entities (gas) kept by the Polish… |
 | `get_company_professional_registers` | Professional register entries of the company or sole trader: tax adviser, company authorised to provide tax advice (KIDP), audit firm (PIBR) and notary… |
-| `get_company_excise_register` | Excise status of the company: whether it is on the official list of intermediary coal entities (coal) or intermediary gas entities (gas) kept by the Polish… |
 | `get_company_geological_concessions` | Geological concessions held by the company (Minister of Climate and Environment): oil and gas exploration/production, coal-bed methane, underground storage… |
 | `get_company_energy_auctions` | Energy auctions won by the company (URE): renewable energy (AZ/AD), cogeneration premium, offshore wind and capacity market contracts |
 | `get_company_investment_support` | Polish Investment Zone support decisions (CIT/PIT exemption for new investments) granted to the company: decision number, zone, date, maximum public aid in PLN |
