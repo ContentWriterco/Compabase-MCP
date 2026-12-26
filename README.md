@@ -143,7 +143,7 @@ Full schemas: [`mcp.yaml`](mcp.yaml) · [interactive docs](https://compabase.com
 | `get_company_public_benefit` | Get public benefit organisation (OPP) status of a foundation or association |
 | `get_company_news` | Get news the company published on its own website (and on Compabase): title, link, publication date and short description, newest first |
 | `get_company_financial_documents` | Get the list of documents the company filed to the KRS Financial Documents Repository (RDF): document kind, period and format (XML or PDF), newest first |
-| `get_company_market_environment` | Get the market environment of the company's industry (NAICS classification, else PKD 2007 class): a one-sentence summary (favourable / unfavourable / mixed /… |
+| `get_company_market_environment` | Get the company's market environment: how it performs against companies with the most similar business |
 | `get_company_rail_punctuality` | Get train punctuality of a Polish passenger rail carrier from PKP PLK open rail data: number of runs, share on time (arrival at the final station under 6… |
 | `get_company_facilities` | Get the places of business of a company: plants, warehouses, shops and depots registered in BDO plus branches listed on its website (business_sites: name… |
 | `get_company_competition_decisions` | Get decisions of the President of UOKiK (Polish Office of Competition and Consumer Protection) where the company is a party |
