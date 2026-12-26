@@ -3479,7 +3479,7 @@ paths:
       tags: [Tools]
       summary: get_company_market_environment
       operationId: get_company_market_environment
-      description: "Get the company's market environment: how it performs against companies with the most similar business. A one-sentence summary and indicators with a headline, an observation with figures, source and yearly series: revenue growth and net margin of the company (series) and of a typical similar company (similar_companies_series), computed from KRS financial statements of 20-200 similar companies. impact / tone = better (positive, favourable) or worse than similar companies. Sole proprietors (CEIDG, by NIP) get indicators of their industry (main PKD class): revenue, margin, demand, prices, bankruptcies and GUS retail prices from Monitly (Eurostat, GUS). Identify company by name, KRS, or NIP."
+      description: "Get the company's market environment: how it performs against companies with the most similar business. A one-sentence summary and indicators with a headline, an observation with figures, source and yearly series: revenue growth and net margin of the company (series) and of a typical similar company (similar_companies_series), computed from KRS financial statements of 20-200 similar companies. impact / tone = better (positive, favourable) or worse than similar companies. Sole proprietors (CEIDG, by NIP) are compared with sole proprietors of the same industry in their county or region: how long the company has operated, and how many competitors there are per 10,000 residents versus Poland. Identify company by name, KRS, or NIP."
       requestBody:
         required: true
         content:
